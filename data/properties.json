@@ -1,0 +1,158 @@
+[
+  {
+    "id": "1",
+    "title": "The Pinnacle at Highland Park",
+    "price": 356798,
+    "address": "123 Maple Street, New York, NY",
+    "bedrooms": 5,
+    "bathrooms": 2,
+    "status": "For Sale",
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67df0?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80"
+    ],
+    "type": "House",
+    "sqft": 3200,
+    "yearBuilt": 2019,
+    "description": "An architectural masterpiece nestled in the heart of Highland Park. This stunning residence features floor-to-ceiling windows, an open-concept living space, and a gourmet kitchen with premium appliances.",
+    "features": [
+      "Smart Home System",
+      "Gourmet Kitchen",
+      "Hardwood Floors",
+      "Two-Car Garage",
+      "Landscaped Garden",
+      "Central Air Conditioning"
+    ],
+    "coordinates": {
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "videoUrl": "https://videos.pexels.com/video-files/8920085/8920085-uhd_2560_1440_25fps.mp4",
+    "isPrivate": false
+  },
+  {
+    "id": "2",
+    "title": "Serenity Hills Estate",
+    "price": 249089,
+    "address": "789 Forest Lane, Denver, CO",
+    "bedrooms": 5,
+    "bathrooms": 2,
+    "status": "For Sale",
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600047509807-ba8f88d28ccd?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600573472592-401b489b3d10?w=1200&q=80"
+    ],
+    "type": "House",
+    "sqft": 2800,
+    "yearBuilt": 2017,
+    "description": "Escape to tranquility at Serenity Hills Estate. A charming farmhouse-style home on a generous lot surrounded by mature trees.",
+    "features": [
+      "Wrap-Around Porch",
+      "Fireplace",
+      "Chef's Kitchen",
+      "Finished Basement",
+      "Mountain Views"
+    ],
+    "coordinates": {
+      "lat": 39.7392,
+      "lng": -104.9903
+    },
+    "videoUrl": "https://videos.pexels.com/video-files/7574542/7574542-hd_1920_1080_25fps.mp4",
+    "isPrivate": false
+  },
+  {
+    "id": "3",
+    "title": "Modern Haven Residence",
+    "price": 456745,
+    "address": "123 Serenity Drive, Austin, TX",
+    "bedrooms": 5,
+    "bathrooms": 2,
+    "status": "For Sale",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80"
+    ],
+    "type": "Residential",
+    "sqft": 4100,
+    "yearBuilt": 2021,
+    "description": "A bold statement in contemporary design with dark stone accents and expansive glass walls.",
+    "features": [
+      "Infinity Pool",
+      "Home Theater",
+      "Wine Cellar",
+      "Smart Security",
+      "Outdoor Kitchen"
+    ],
+    "coordinates": {
+      "lat": 30.2672,
+      "lng": -97.7431
+    },
+    "videoUrl": "https://videos.pexels.com/video-files/3182913/3182913-uhd_2560_1440_24fps.mp4",
+    "isPrivate": false
+  },
+  {
+    "id": "4",
+    "title": "Lakeside Villa",
+    "price": 875000,
+    "address": "45 Lakeview Blvd, Miami, FL",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "status": "For Sale",
+    "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80"
+    ],
+    "type": "House",
+    "sqft": 3800,
+    "yearBuilt": 2020,
+    "description": "Wake up to breathtaking lake views every morning at this exquisite waterfront villa.",
+    "features": [
+      "Lakefront Access",
+      "Private Dock",
+      "Panoramic Views",
+      "Three-Car Garage"
+    ],
+    "coordinates": {
+      "lat": 25.7617,
+      "lng": -80.1918
+    },
+    "videoUrl": "https://videos.pexels.com/video-files/3254067/3254067-uhd_2560_1440_25fps.mp4",
+    "isPrivate": false
+  },
+  {
+    "id": "5",
+    "title": "Urban Loft Collection",
+    "price": 325000,
+    "address": "88 Downtown Ave, Chicago, IL",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "status": "For Sale",
+    "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80",
+    "images": [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80"
+    ],
+    "type": "Apartment",
+    "sqft": 1850,
+    "yearBuilt": 2018,
+    "description": "Industrial chic meets urban sophistication in this stunning downtown loft.",
+    "features": [
+      "Exposed Brick",
+      "High Ceilings",
+      "Rooftop Access",
+      "Fitness Center"
+    ],
+    "coordinates": {
+      "lat": 41.8781,
+      "lng": -87.6298
+    },
+    "videoUrl": "https://videos.pexels.com/video-files/7574566/7574566-hd_1920_1080_25fps.mp4",
+    "isPrivate": false
+  }
+]
