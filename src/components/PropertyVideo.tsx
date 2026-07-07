@@ -1,10 +1,16 @@
 interface PropertyVideoProps {
-  videoUrl: string;
+  videoUrl?: string;
   title: string;
   poster?: string;
 }
 
 export default function PropertyVideo({ videoUrl, title, poster }: PropertyVideoProps) {
+  const url = videoUrl?.trim();
+
+  if (!url) {
+    return null;
+  }
+
   return (
     <section className="mt-16">
       <div className="mb-6">
@@ -21,9 +27,9 @@ export default function PropertyVideo({ videoUrl, title, poster }: PropertyVideo
           playsInline
           preload="metadata"
           poster={poster}
-          className="aspect-video w-full object-cover"
+          className="aspect-video w-full bg-black object-contain"
         >
-          <source src={videoUrl} type="video/mp4" />
+          <source src={url} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </div>

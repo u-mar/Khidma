@@ -129,15 +129,21 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
           Back to properties
         </Link>
 
-        <PropertyGallery images={property.images} title={property.title} />
+        <PropertyGallery
+          images={property.images}
+          title={property.title}
+          fallbackImage={property.image}
+        />
 
         <PropertyInfo property={property} />
 
-        <PropertyVideo
-          videoUrl={property.videoUrl}
-          title={property.title}
-          poster={property.image}
-        />
+        {property.videoUrl?.trim() ? (
+          <PropertyVideo
+            videoUrl={property.videoUrl}
+            title={property.title}
+            poster={property.image}
+          />
+        ) : null}
 
         <section className="mt-16">
           <h2 className="mb-6 text-2xl font-bold text-gray-900">Location</h2>

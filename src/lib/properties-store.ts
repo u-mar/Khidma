@@ -7,7 +7,12 @@ const DATA_FILE = path.join(process.cwd(), "data", "properties.json");
 type StoredProperty = Omit<Property, "isPrivate"> & { isPrivate?: boolean };
 
 function normalizeProperty(property: StoredProperty): Property {
-  return { ...property, isPrivate: property.isPrivate ?? false };
+  return {
+    ...property,
+    isPrivate: property.isPrivate ?? false,
+    videoUrl: property.videoUrl ?? "",
+    images: property.images?.length ? property.images : property.image ? [property.image] : [],
+  };
 }
 
 const SEED_PROPERTIES: Property[] = [
