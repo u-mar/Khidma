@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Bath, BedDouble, MapPin } from "lucide-react";
+import PropertyImage from "@/components/PropertyImage";
 import { formatPrice, type Property } from "@/data/properties";
 
 interface PropertyCardProps {
@@ -14,7 +14,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
     <Link href={`/properties/${property.id}`} className="group block">
       <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md sm:rounded-3xl">
         <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[4/3]">
-          <Image
+          <PropertyImage
             src={property.image}
             alt={property.title}
             width={800}

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
+import PropertyImage from "@/components/PropertyImage";
 
 interface PropertyGalleryProps {
   images: string[];
@@ -78,7 +78,7 @@ export default function PropertyGallery({
               key={`${src}-${index}`}
               className="relative aspect-[4/3] min-w-full flex-shrink-0 snap-center bg-gray-100 sm:aspect-[16/9]"
             >
-              <Image
+              <PropertyImage
                 src={src}
                 alt={`${title} - photo ${index + 1}`}
                 fill

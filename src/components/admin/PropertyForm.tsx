@@ -238,9 +238,10 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
           <label className="mb-1.5 block text-sm font-medium text-gray-700">Main Image URL *</label>
           <input required className={inputClass} value={form.image} onChange={(e) => updateField("image", e.target.value)} placeholder="https://i.imgur.com/your-image.jpg" />
           <p className="mt-1 text-xs text-gray-500">
-            For Imgur, use the direct link (starts with{" "}
-            <code className="rounded bg-gray-100 px-1">https://i.imgur.com/</code>
-            ) or paste an imgur.com page link — it will be converted automatically.
+            Imgur album link? Paste the full URL including{" "}
+            <code className="rounded bg-gray-100 px-1">#imageId</code> at the end, e.g.{" "}
+            <code className="rounded bg-gray-100 px-1">imgur.com/gallery/name#ptW1uSo</code>.
+            Or right-click the photo on Imgur → Copy image address.
           </p>
         </div>
 
