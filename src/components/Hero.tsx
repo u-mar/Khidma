@@ -20,11 +20,11 @@ export default function Hero() {
 
       <Navbar />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 pb-5 pt-24 sm:pb-6 lg:px-8 lg:pb-8 lg:pt-28">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-4 pt-20 sm:px-6 sm:pb-6 sm:pt-24 lg:px-8 lg:pb-8 lg:pt-28">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
 
-            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
               <span className="block text-white drop-shadow-sm">Buy Your</span>
               <span className="mt-1 block bg-gradient-to-r from-brand-green via-[#c8f090] to-brand-green bg-clip-text text-transparent drop-shadow-sm">
                 Dream Property

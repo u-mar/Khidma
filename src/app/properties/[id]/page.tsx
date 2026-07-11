@@ -30,7 +30,7 @@ function PropertyInfo({ property }: { property: Property }) {
           </span>
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
           {property.title}
         </h1>
 
@@ -120,7 +120,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
     <>
       <PageNavbar />
 
-      <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-14">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
         <Link
           href="/properties"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-gray-900"

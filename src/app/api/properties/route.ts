@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { buildPropertyFromBody, revalidatePropertyPaths } from "@/lib/property-api";
-import { addProperty, getAllProperties } from "@/lib/properties-store";
+import { addProperty, getAllProperties, getPublicProperties } from "@/lib/properties-store";
 
 export async function GET() {
-  const properties = await getAllProperties();
+  const isAdmin = await isAdminAuthenticated();
+  const properties = isAdmin ? await getAllProperties() : await getPublicProperties();
   return NextResponse.json(properties);
 }
 

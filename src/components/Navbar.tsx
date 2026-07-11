@@ -17,10 +17,10 @@ export default function Navbar() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
         <Link
           href="/"
-          className="text-lg font-semibold tracking-tight text-white sm:text-xl"
+          className="text-base font-semibold tracking-tight text-white sm:text-lg md:text-xl"
         >
           Khidma Real Estate
         </Link>

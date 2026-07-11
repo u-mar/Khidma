@@ -4,6 +4,7 @@ import { buildPropertyFromBody, revalidatePropertyPaths } from "@/lib/property-a
 import {
   deleteProperty,
   getPropertyById,
+  getPublicPropertyById,
   togglePropertyPrivate,
   updateProperty,
 } from "@/lib/properties-store";
@@ -13,7 +14,10 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const property = await getPropertyById(id);
+  const isAdmin = await isAdminAuthenticated();
+  const property = isAdmin
+    ? await getPropertyById(id)
+    : await getPublicPropertyById(id);
 
   if (!property) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });

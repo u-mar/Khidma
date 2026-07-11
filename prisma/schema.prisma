@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  price       Float
+  address     String
+  bedrooms    Int
+  bathrooms   Int
+  status      String
+  image       String
+  images      String[]
+  type        String
+  sqft        Int
+  yearBuilt   Int
+  description String
+  features    String[]
+  lat         Float
+  lng         Float
+  videoUrl    String   @default("")
+  isPrivate   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

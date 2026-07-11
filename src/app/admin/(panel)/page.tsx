@@ -26,7 +26,7 @@ export default async function AdminDashboardPage() {
         description="Overview of your property listings"
       />
 
-      <main className="flex-1 p-8">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {stats.map(({ label, value, icon: Icon }) => (
             <div

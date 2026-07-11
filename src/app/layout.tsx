@@ -13,6 +13,12 @@ export const metadata: Metadata = {
     "Buy your dream property. Explore premier houses and exceptional real estate listings with Khidma Real Estate.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
