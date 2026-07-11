@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 interface PropertyGalleryProps {
   images: string[];
@@ -22,9 +22,39 @@ export default function PropertyGallery({
     return [];
   }, [images, fallbackImage]);
 
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
+
+  const hasMultiple = galleryImages.length > 1;
+
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const container = scrollRef.current;
+      if (!container) return;
+
+      const nextIndex =
+        ((index % galleryImages.length) + galleryImages.length) %
+        galleryImages.length;
+      const width = container.clientWidth;
+
+      container.scrollTo({
+        left: width * nextIndex,
+        behavior: "smooth",
+      });
+      setActiveIndex(nextIndex);
+    },
+    [galleryImages.length]
+  );
+
+  const handleScroll = useCallback(() => {
+    const container = scrollRef.current;
+    if (!container || container.clientWidth === 0) return;
+
+    const index = Math.round(container.scrollLeft / container.clientWidth);
+    if (index !== activeIndex && index >= 0 && index < galleryImages.length) {
+      setActiveIndex(index);
+    }
+  }, [activeIndex, galleryImages.length]);
 
   if (galleryImages.length === 0) {
     return (
@@ -34,71 +64,38 @@ export default function PropertyGallery({
     );
   }
 
-  const safeIndex = activeIndex >= galleryImages.length ? 0 : activeIndex;
-  const currentImage = galleryImages[safeIndex];
-  const hasMultiple = galleryImages.length > 1;
-
-  function goToPrevious() {
-    setActiveIndex((prev) =>
-      prev === 0 ? galleryImages.length - 1 : prev - 1
-    );
-  }
-
-  function goToNext() {
-    setActiveIndex((prev) =>
-      prev === galleryImages.length - 1 ? 0 : prev + 1
-    );
-  }
-
-  function handleTouchStart(e: React.TouchEvent) {
-    touchStartX.current = e.touches[0].clientX;
-    touchEndX.current = null;
-  }
-
-  function handleTouchMove(e: React.TouchEvent) {
-    touchEndX.current = e.touches[0].clientX;
-  }
-
-  function handleTouchEnd() {
-    if (touchStartX.current === null || touchEndX.current === null) return;
-
-    const distance = touchStartX.current - touchEndX.current;
-    const minSwipe = 50;
-
-    if (distance > minSwipe) {
-      goToNext();
-    } else if (distance < -minSwipe) {
-      goToPrevious();
-    }
-
-    touchStartX.current = null;
-    touchEndX.current = null;
-  }
-
   return (
-    <div className="relative mb-8 overflow-hidden rounded-2xl sm:mb-10 sm:rounded-3xl">
-      <div
-        className="relative aspect-[4/3] w-full touch-pan-y bg-gray-100 sm:aspect-[16/9]"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        <Image
-          key={currentImage}
-          src={currentImage}
-          alt={`${title} - photo ${safeIndex + 1}`}
-          fill
-          priority={safeIndex === 0}
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover select-none"
-          draggable={false}
-        />
+    <div className="relative mb-8 sm:mb-10">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl">
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}
+        >
+          {galleryImages.map((src, index) => (
+            <div
+              key={`${src}-${index}`}
+              className="relative aspect-[4/3] min-w-full flex-shrink-0 snap-center bg-gray-100 sm:aspect-[16/9]"
+            >
+              <Image
+                src={src}
+                alt={`${title} - photo ${index + 1}`}
+                fill
+                priority={index === 0}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="pointer-events-none object-cover select-none"
+                draggable={false}
+              />
+            </div>
+          ))}
+        </div>
 
         {hasMultiple && (
           <>
             <button
               type="button"
-              onClick={goToPrevious}
+              onClick={() => scrollToIndex(activeIndex - 1)}
               aria-label="Previous photo"
               className="absolute left-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-gray-900 shadow-lg active:scale-95 sm:left-4 sm:h-11 sm:w-11"
             >
@@ -107,7 +104,7 @@ export default function PropertyGallery({
 
             <button
               type="button"
-              onClick={goToNext}
+              onClick={() => scrollToIndex(activeIndex + 1)}
               aria-label="Next photo"
               className="absolute right-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-gray-900 shadow-lg active:scale-95 sm:right-4 sm:h-11 sm:w-11"
             >
@@ -122,9 +119,7 @@ export default function PropertyGallery({
               <span
                 key={index}
                 className={`h-1.5 rounded-full transition-all ${
-                  index === safeIndex
-                    ? "w-5 bg-white"
-                    : "w-1.5 bg-white/50"
+                  index === activeIndex ? "w-5 bg-white" : "w-1.5 bg-white/50"
                 }`}
               />
             ))}
@@ -133,14 +128,14 @@ export default function PropertyGallery({
 
         {hasMultiple && (
           <div className="pointer-events-none absolute bottom-3 right-3 z-30 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm sm:bottom-4 sm:right-4 sm:px-3 sm:py-1.5">
-            {safeIndex + 1} / {galleryImages.length}
+            {activeIndex + 1} / {galleryImages.length}
           </div>
         )}
       </div>
 
       {hasMultiple && (
         <p className="mt-2 text-center text-xs text-gray-400 sm:hidden">
-          Swipe left or right to view more photos
+          Swipe sideways to see more photos
         </p>
       )}
     </div>

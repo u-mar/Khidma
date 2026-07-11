@@ -20,10 +20,10 @@ export interface Property {
 
 export const priceRanges = [
   "Any Price",
-  "Under $200,000",
-  "$200,000 - $400,000",
-  "$400,000 - $600,000",
-  "$600,000+",
+  "Under 90,000",
+  "90,000 - 160,000",
+  "160,000 - 250,000",
+  "250,000+",
 ];
 
 export const locations = [
