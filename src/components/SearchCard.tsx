@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   filterTags,
@@ -9,9 +10,30 @@ import {
   propertyTypes,
   roomOptions,
 } from "@/data/properties";
+import {
+  buildSearchQuery,
+  type PropertySearchFilters,
+} from "@/lib/search-properties";
 
-export default function SearchCard({ compact = false }: { compact?: boolean }) {
-  const [activeFilters, setActiveFilters] = useState<string[]>(["House"]);
+interface SearchCardProps {
+  compact?: boolean;
+  initialFilters?: PropertySearchFilters;
+}
+
+export default function SearchCard({
+  compact = false,
+  initialFilters,
+}: SearchCardProps) {
+  const router = useRouter();
+  const [location, setLocation] = useState(
+    initialFilters?.location ?? "Any Location"
+  );
+  const [type, setType] = useState(initialFilters?.type ?? "Any Type");
+  const [rooms, setRooms] = useState(initialFilters?.rooms ?? "Any Rooms");
+  const [price, setPrice] = useState(initialFilters?.price ?? "Any Price");
+  const [activeFilters, setActiveFilters] = useState<string[]>(
+    initialFilters?.tags ?? []
+  );
 
   const toggleFilter = (tag: string) => {
     setActiveFilters((prev) =>
@@ -19,12 +41,28 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
     );
   };
 
+  function handleSearch(e: React.FormEvent) {
+    e.preventDefault();
+
+    const params = buildSearchQuery({
+      location,
+      type,
+      rooms,
+      price,
+      tags: activeFilters,
+    });
+
+    const query = params.toString();
+    router.push(query ? `/properties?${query}` : "/properties");
+  }
+
   const fieldClass = `w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm outline-none transition focus:border-gray-400 focus:bg-white ${
     compact ? "py-2.5" : "py-3"
   }`;
 
   return (
-    <div
+    <form
+      onSubmit={handleSearch}
       className={`mx-auto w-full max-w-6xl rounded-3xl bg-white shadow-2xl shadow-black/10 ${
         compact ? "p-4 sm:p-5 md:p-6 lg:p-8" : "p-6 md:p-8 lg:p-10"
       }`}
@@ -48,15 +86,13 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
           </label>
           <div className="relative">
             <select
-              defaultValue=""
-              className={`${fieldClass} appearance-none text-gray-500`}
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className={`${fieldClass} appearance-none text-gray-700`}
             >
-              <option value="" disabled>
-                Select location
-              </option>
-              {locations.map((location) => (
-                <option key={location} value={location}>
-                  {location}
+              {locations.map((option) => (
+                <option key={option} value={option}>
+                  {option}
                 </option>
               ))}
             </select>
@@ -70,15 +106,13 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
           </label>
           <div className="relative">
             <select
-              defaultValue=""
-              className={`${fieldClass} appearance-none text-gray-500`}
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+              className={`${fieldClass} appearance-none text-gray-700`}
             >
-              <option value="" disabled>
-                Select type
-              </option>
-              {propertyTypes.map((type) => (
-                <option key={type} value={type}>
-                  {type}
+              {propertyTypes.map((option) => (
+                <option key={option} value={option}>
+                  {option}
                 </option>
               ))}
             </select>
@@ -92,12 +126,10 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
           </label>
           <div className="relative">
             <select
-              defaultValue=""
-              className={`${fieldClass} appearance-none text-gray-500`}
+              value={rooms}
+              onChange={(e) => setRooms(e.target.value)}
+              className={`${fieldClass} appearance-none text-gray-700`}
             >
-              <option value="" disabled>
-                Select rooms
-              </option>
               {roomOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
@@ -114,15 +146,13 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
           </label>
           <div className="relative">
             <select
-              defaultValue=""
-              className={`${fieldClass} appearance-none text-gray-500`}
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              className={`${fieldClass} appearance-none text-gray-700`}
             >
-              <option value="" disabled>
-                Select price
-              </option>
-              {priceRanges.map((range) => (
-                <option key={range} value={range}>
-                  {range}
+              {priceRanges.map((option) => (
+                <option key={option} value={option}>
+                  {option}
                 </option>
               ))}
             </select>
@@ -137,7 +167,7 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
         }`}
       >
         <div
-          className={`flex-wrap items-center gap-2 ${
+          className={`flex flex-wrap items-center gap-2 ${
             compact ? "hidden sm:flex" : "flex"
           }`}
         >
@@ -159,7 +189,7 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
         </div>
 
         <button
-          type="button"
+          type="submit"
           className={`rounded-full bg-gray-900 text-sm font-semibold text-white transition hover:bg-gray-800 lg:shrink-0 ${
             compact ? "px-6 py-3" : "px-8 py-3.5"
           }`}
@@ -167,6 +197,6 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
           Search Properties
         </button>
       </div>
-    </div>
+    </form>
   );
 }
