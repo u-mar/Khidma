@@ -22,6 +22,10 @@ function PropertyInfo({ property }: { property: Property }) {
     <div className="space-y-8">
       <div>
         <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-4 py-1.5 text-xs font-semibold text-green-700">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+            Available
+          </span>
           <span className="rounded-full bg-gray-900 px-4 py-1.5 text-xs font-semibold text-white">
             {property.status}
           </span>

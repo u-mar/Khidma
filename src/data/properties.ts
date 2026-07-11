@@ -28,13 +28,8 @@ export const priceRanges = [
 
 export const locations = [
   "Any Location",
-  "New York, NY",
-  "Denver, CO",
-  "Austin, TX",
-  "Miami, FL",
-  "Chicago, IL",
-  "Los Angeles, CA",
   "Nairobi, Kenya",
+  "Mombasa, Kenya",
 ];
 
 export const roomOptions = [
@@ -46,7 +41,7 @@ export const roomOptions = [
   "5+ Bedrooms",
 ];
 
-export const filterTags = ["City", "House", "Residential", "Apartment"];
+export const filterTags = ["Nairobi", "Mombasa", "House", "Apartment"];
 
 export const propertyTypes = [
   "Any Type",

@@ -3,7 +3,7 @@
     "id": "1",
     "title": "The Pinnacle at Highland Park",
     "price": 356798,
-    "address": "123 Maple Street, New York, NY",
+    "address": "Karen Road, Nairobi, Kenya",
     "bedrooms": 5,
     "bathrooms": 2,
     "status": "For Sale",
@@ -28,8 +28,8 @@
       "Central Air Conditioning"
     ],
     "coordinates": {
-      "lat": 40.7128,
-      "lng": -74.006
+      "lat": -1.3197,
+      "lng": 36.685
     },
     "videoUrl": "https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_25fps.mp4",
     "isPrivate": false
@@ -38,7 +38,7 @@
     "id": "2",
     "title": "Serenity Hills Estate",
     "price": 249089,
-    "address": "789 Forest Lane, Denver, CO",
+    "address": "Runda Estate, Nairobi, Kenya",
     "bedrooms": 5,
     "bathrooms": 2,
     "status": "For Sale",
@@ -60,8 +60,8 @@
       "Mountain Views"
     ],
     "coordinates": {
-      "lat": 39.7392,
-      "lng": -104.9903
+      "lat": -1.2176,
+      "lng": 36.8065
     },
     "videoUrl": "https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_25fps.mp4",
     "isPrivate": false
@@ -70,7 +70,7 @@
     "id": "3",
     "title": "Modern Haven Residence",
     "price": 456745,
-    "address": "123 Serenity Drive, Austin, TX",
+    "address": "Kilimani, Nairobi, Kenya",
     "bedrooms": 5,
     "bathrooms": 2,
     "status": "For Sale",
@@ -91,8 +91,8 @@
       "Outdoor Kitchen"
     ],
     "coordinates": {
-      "lat": 30.2672,
-      "lng": -97.7431
+      "lat": -1.2921,
+      "lng": 36.7856
     },
     "videoUrl": "https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_25fps.mp4",
     "isPrivate": false
@@ -101,7 +101,7 @@
     "id": "4",
     "title": "Lakeside Villa",
     "price": 875000,
-    "address": "45 Lakeview Blvd, Miami, FL",
+    "address": "Nyali Beach Road, Mombasa, Kenya",
     "bedrooms": 4,
     "bathrooms": 3,
     "status": "For Sale",
@@ -120,8 +120,8 @@
       "Three-Car Garage"
     ],
     "coordinates": {
-      "lat": 25.7617,
-      "lng": -80.1918
+      "lat": -4.0435,
+      "lng": 39.7199
     },
     "videoUrl": "https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_25fps.mp4",
     "isPrivate": false
@@ -130,7 +130,7 @@
     "id": "5",
     "title": "Urban Loft Collection",
     "price": 325000,
-    "address": "88 Downtown Ave, Chicago, IL",
+    "address": "Bamburi, Mombasa, Kenya",
     "bedrooms": 3,
     "bathrooms": 2,
     "status": "For Sale",
@@ -149,8 +149,8 @@
       "Fitness Center"
     ],
     "coordinates": {
-      "lat": 41.8781,
-      "lng": -87.6298
+      "lat": -3.9967,
+      "lng": 39.7283
     },
     "videoUrl": "https://videos.pexels.com/video-files/7578552/7578552-hd_1920_1080_25fps.mp4",
     "isPrivate": false

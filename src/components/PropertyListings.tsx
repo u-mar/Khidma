@@ -32,7 +32,7 @@ export default async function PropertyListings() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {featuredProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />
           ))}
