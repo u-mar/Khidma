@@ -1,8 +1,14 @@
 import type { Property as PrismaProperty } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { Property } from "@/data/properties";
+import { normalizeImageUrl, normalizeImageUrls } from "@/lib/media-url";
 
 function toProperty(record: PrismaProperty): Property {
+  const image = normalizeImageUrl(record.image);
+  const images = normalizeImageUrls(
+    record.images.length ? record.images : [record.image]
+  );
+
   return {
     id: record.id,
     title: record.title,
@@ -11,8 +17,8 @@ function toProperty(record: PrismaProperty): Property {
     bedrooms: record.bedrooms,
     bathrooms: record.bathrooms,
     status: record.status as Property["status"],
-    image: record.image,
-    images: record.images.length ? record.images : [record.image],
+    image,
+    images: images.length ? images : [image],
     type: record.type as Property["type"],
     sqft: record.sqft,
     yearBuilt: record.yearBuilt,

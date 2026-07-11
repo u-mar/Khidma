@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { normalizeImageUrl, normalizeImageUrls } from "@/lib/media-url";
 
 export function revalidatePropertyPaths(id?: string) {
   revalidatePath("/");
@@ -12,6 +13,14 @@ export function revalidatePropertyPaths(id?: string) {
 }
 
 export function buildPropertyFromBody(body: Record<string, unknown>) {
+  const image = normalizeImageUrl(String(body.image));
+  const images = Array.isArray(body.images) && body.images.length
+    ? normalizeImageUrls(body.images as string[])
+    : [image];
+
+  const hasVideo = Boolean(body.hasVideo);
+  const videoUrl = hasVideo && body.videoUrl ? String(body.videoUrl).trim() : "";
+
   return {
     title: String(body.title),
     price: Number(body.price),
@@ -19,10 +28,8 @@ export function buildPropertyFromBody(body: Record<string, unknown>) {
     bedrooms: Number(body.bedrooms),
     bathrooms: Number(body.bathrooms),
     status: body.status as "For Sale" | "For Rent",
-    image: String(body.image),
-    images: Array.isArray(body.images) && body.images.length
-      ? (body.images as string[])
-      : [String(body.image)],
+    image,
+    images,
     type: body.type as "House" | "Apartment" | "Residential",
     sqft: Number(body.sqft),
     yearBuilt: Number(body.yearBuilt),
@@ -32,7 +39,7 @@ export function buildPropertyFromBody(body: Record<string, unknown>) {
       lat: Number(body.lat),
       lng: Number(body.lng),
     },
-    videoUrl: body.videoUrl ? String(body.videoUrl) : "",
+    videoUrl,
     isPrivate: Boolean(body.isPrivate),
   };
 }

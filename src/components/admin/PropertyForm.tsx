@@ -35,6 +35,7 @@ type FormState = {
   lat: string;
   lng: string;
   videoUrl: string;
+  hasVideo: boolean;
   isPrivate: boolean;
 };
 
@@ -55,6 +56,7 @@ const emptyForm: FormState = {
   lat: "-1.2921",
   lng: "36.8219",
   videoUrl: "",
+  hasVideo: false,
   isPrivate: false,
 };
 
@@ -76,6 +78,7 @@ function propertyToForm(property: Property): FormState {
     lat: String(property.coordinates.lat),
     lng: String(property.coordinates.lng),
     videoUrl: property.videoUrl,
+    hasVideo: Boolean(property.videoUrl?.trim()),
     isPrivate: property.isPrivate,
   };
 }
@@ -108,6 +111,12 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
       return;
     }
 
+    if (form.hasVideo && !form.videoUrl.trim()) {
+      setLoading(false);
+      setMessage("Please add a video URL or turn off the video option.");
+      return;
+    }
+
     const images = form.images
       ? form.images.split("\n").map((s) => s.trim()).filter(Boolean)
       : [form.image];
@@ -128,7 +137,8 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
       images,
       lat: form.lat,
       lng: form.lng,
-      videoUrl: form.videoUrl,
+      hasVideo: form.hasVideo,
+      videoUrl: form.hasVideo ? form.videoUrl.trim() : "",
       isPrivate: form.isPrivate,
     };
 
@@ -226,7 +236,12 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
 
         <div className="sm:col-span-2">
           <label className="mb-1.5 block text-sm font-medium text-gray-700">Main Image URL *</label>
-          <input required className={inputClass} value={form.image} onChange={(e) => updateField("image", e.target.value)} />
+          <input required className={inputClass} value={form.image} onChange={(e) => updateField("image", e.target.value)} placeholder="https://i.imgur.com/your-image.jpg" />
+          <p className="mt-1 text-xs text-gray-500">
+            For Imgur, use the direct link (starts with{" "}
+            <code className="rounded bg-gray-100 px-1">https://i.imgur.com/</code>
+            ) or paste an imgur.com page link — it will be converted automatically.
+          </p>
         </div>
 
         <div className="sm:col-span-2">
@@ -235,9 +250,41 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium text-gray-700">Video URL</label>
-          <input className={inputClass} value={form.videoUrl} onChange={(e) => updateField("videoUrl", e.target.value)} />
+          <label className="flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+            <input
+              type="checkbox"
+              checked={form.hasVideo}
+              onChange={(e) => {
+                const enabled = e.target.checked;
+                setForm((prev) => ({
+                  ...prev,
+                  hasVideo: enabled,
+                  videoUrl: enabled ? prev.videoUrl : "",
+                }));
+              }}
+              className="h-4 w-4 rounded border-gray-300"
+            />
+            <span className="text-sm text-gray-700">
+              Include property video tour
+            </span>
+          </label>
         </div>
+
+        {form.hasVideo && (
+          <div className="sm:col-span-2">
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">Video URL *</label>
+            <input
+              required
+              className={inputClass}
+              value={form.videoUrl}
+              onChange={(e) => updateField("videoUrl", e.target.value)}
+              placeholder="https://videos.pexels.com/video-files/..."
+            />
+            <p className="mt-1 text-xs text-gray-500">
+              Paste a direct video link (MP4). The video section only shows when this is enabled.
+            </p>
+          </div>
+        )}
 
         <div className="sm:col-span-2">
           <label className="mb-1.5 block text-sm font-medium text-gray-700">Description *</label>
