@@ -1,9 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Property } from "@/data/properties";
+
+const LocationMapPicker = dynamic(
+  () => import("@/components/admin/LocationMapPicker"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-72 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-500">
+        Loading map...
+      </div>
+    ),
+  }
+);
 
 type FormState = {
   title: string;
@@ -39,8 +52,8 @@ const emptyForm: FormState = {
   features: "",
   image: "",
   images: "",
-  lat: "",
-  lng: "",
+  lat: "-1.2921",
+  lng: "36.8219",
   videoUrl: "",
   isPrivate: false,
 };
@@ -88,6 +101,12 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
     e.preventDefault();
     setLoading(true);
     setMessage("");
+
+    if (!form.lat.trim() || !form.lng.trim()) {
+      setLoading(false);
+      setMessage("Please pick a location on the map.");
+      return;
+    }
 
     const images = form.images
       ? form.images.split("\n").map((s) => s.trim()).filter(Boolean)
@@ -161,6 +180,21 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
           <input required className={inputClass} value={form.address} onChange={(e) => updateField("address", e.target.value)} />
         </div>
 
+        <div className="sm:col-span-2">
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">
+            Property location *
+          </label>
+          <LocationMapPicker
+            lat={parseFloat(form.lat) || -1.2921}
+            lng={parseFloat(form.lng) || 36.8219}
+            address={form.address}
+            onChange={(lat, lng) => {
+              updateField("lat", lat.toFixed(6));
+              updateField("lng", lng.toFixed(6));
+            }}
+          />
+        </div>
+
         <div>
           <label className="mb-1.5 block text-sm font-medium text-gray-700">Bedrooms *</label>
           <input required type="number" className={inputClass} value={form.bedrooms} onChange={(e) => updateField("bedrooms", e.target.value)} />
@@ -188,16 +222,6 @@ export default function PropertyForm({ mode, property }: PropertyFormProps) {
         <div>
           <label className="mb-1.5 block text-sm font-medium text-gray-700">Year Built *</label>
           <input required type="number" className={inputClass} value={form.yearBuilt} onChange={(e) => updateField("yearBuilt", e.target.value)} />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-700">Latitude *</label>
-          <input required type="number" step="any" className={inputClass} value={form.lat} onChange={(e) => updateField("lat", e.target.value)} />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-700">Longitude *</label>
-          <input required type="number" step="any" className={inputClass} value={form.lng} onChange={(e) => updateField("lng", e.target.value)} />
         </div>
 
         <div className="sm:col-span-2">
