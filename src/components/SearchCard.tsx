@@ -6,6 +6,7 @@ import {
   filterTags,
   locations,
   priceRanges,
+  propertyTypes,
   roomOptions,
 } from "@/data/properties";
 
@@ -43,18 +44,7 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
       >
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">
-            Looking for
-          </label>
-          <input
-            type="text"
-            placeholder="Enter type"
-            className={`${fieldClass} text-gray-900`}
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
-            Price
+            Location
           </label>
           <div className="relative">
             <select
@@ -62,11 +52,11 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
               className={`${fieldClass} appearance-none text-gray-500`}
             >
               <option value="" disabled>
-                Price
+                Select location
               </option>
-              {priceRanges.map((range) => (
-                <option key={range} value={range}>
-                  {range}
+              {locations.map((location) => (
+                <option key={location} value={location}>
+                  {location}
                 </option>
               ))}
             </select>
@@ -76,7 +66,7 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
 
         <div>
           <label className="mb-2 block text-sm font-medium text-gray-700">
-            Locations
+            Type
           </label>
           <div className="relative">
             <select
@@ -84,11 +74,11 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
               className={`${fieldClass} appearance-none text-gray-500`}
             >
               <option value="" disabled>
-                Location
+                Select type
               </option>
-              {locations.map((location) => (
-                <option key={location} value={location}>
-                  {location}
+              {propertyTypes.map((type) => (
+                <option key={type} value={type}>
+                  {type}
                 </option>
               ))}
             </select>
@@ -106,11 +96,33 @@ export default function SearchCard({ compact = false }: { compact?: boolean }) {
               className={`${fieldClass} appearance-none text-gray-500`}
             >
               <option value="" disabled>
-                2 Bed rooms
+                Select rooms
               </option>
               {roomOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-2 block text-sm font-medium text-gray-700">
+            Price
+          </label>
+          <div className="relative">
+            <select
+              defaultValue=""
+              className={`${fieldClass} appearance-none text-gray-500`}
+            >
+              <option value="" disabled>
+                Select price
+              </option>
+              {priceRanges.map((range) => (
+                <option key={range} value={range}>
+                  {range}
                 </option>
               ))}
             </select>

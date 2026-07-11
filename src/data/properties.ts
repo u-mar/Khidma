@@ -48,6 +48,13 @@ export const roomOptions = [
 
 export const filterTags = ["City", "House", "Residential", "Apartment"];
 
+export const propertyTypes = [
+  "Any Type",
+  "House",
+  "Apartment",
+  "Residential",
+];
+
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
